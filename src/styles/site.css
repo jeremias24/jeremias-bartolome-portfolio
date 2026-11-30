@@ -1,0 +1,288 @@
+/*
+ * Portfolio-specific styles. Same conventions as the template's files:
+ * @layer components so utilities passed as className still win, and @apply
+ * with theme tokens only, so both themes come for free.
+ */
+@layer components {
+  /* ── Layout ────────────────────────────────────────────────────────────── */
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+
+  /* --section-bg is reused by things that must blend into the section
+     (the timeline dot's ring), so alternating backgrounds stay seamless. */
+  .section {
+    --section-bg: var(--background);
+    @apply border-t py-16 sm:py-20;
+    background-color: var(--section-bg);
+  }
+  .section:nth-of-type(even) {
+    --section-bg: var(--surface-alt);
+  }
+
+  /*
+   * Navy band - header, hero and footer, like the CV's sidebar.
+   * It re-declares the theme tokens for everything inside it, so buttons,
+   * badges, links and cards adapt with no band-specific variants.
+   * Text pairs checked: white 12.2:1, muted 8.2:1, accent 6.7:1 on navy.
+   */
+  .band-navy {
+    --background: var(--band-via);
+    --foreground: #ffffff;
+    --card: color-mix(in oklch, var(--band-via) 80%, white 8%);
+    --card-foreground: #ffffff;
+    --primary: #ffffff;
+    --primary-foreground: #163853;
+    --muted-foreground: #c9d6e3;
+    --accent: rgb(255 255 255 / 0.1);
+    --accent-foreground: #ffffff;
+    --secondary: rgb(255 255 255 / 0.08);
+    --border: rgb(255 255 255 / 0.14);
+    --input: rgb(255 255 255 / 0.22);
+    --ring: #8ec5ff;
+    --brand: #8ec5ff;
+    --success: #6ee7b7;
+    color: var(--foreground);
+    background: linear-gradient(
+      160deg,
+      var(--band-from) 0%,
+      var(--band-via) 45%,
+      var(--band-to) 100%
+    );
+  }
+  .section-eyebrow {
+    @apply text-brand font-mono text-sm font-medium;
+  }
+  .section-title {
+    @apply text-primary mt-1 text-2xl font-semibold tracking-tight text-balance sm:text-3xl;
+  }
+  .section-lead {
+    @apply text-muted-foreground mt-3 max-w-2xl text-pretty;
+  }
+
+  /* ── Header ────────────────────────────────────────────────────────────── */
+  .site-header {
+    @apply sticky top-0 z-30 border-b backdrop-blur;
+    background: color-mix(in oklch, var(--band-via) 97%, transparent);
+  }
+
+  .brand {
+    @apply flex items-center gap-2.5 font-semibold;
+  }
+  .brand-mark {
+    @apply bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md text-sm font-bold;
+  }
+
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground relative isolate rounded-md px-3 py-2 text-sm font-medium transition;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  /* Set by useActiveSection while that section is on screen. */
+  .nav-link[aria-current='true'] {
+    @apply text-accent-foreground;
+  }
+  /* The gliding highlight (one element, layoutId) behind the current link. */
+  .nav-pill {
+    @apply bg-accent absolute inset-0 -z-10 rounded-md;
+  }
+  .mobile-nav .nav-link[aria-current='true'] {
+    @apply bg-accent;
+  }
+
+  /* ── Phone menu: links in a drawer from the right ──────────────────────── */
+  .drawer-backdrop {
+    @apply fixed inset-0 z-50 bg-black/40;
+    transition: opacity 200ms ease-out;
+  }
+  .drawer-backdrop[data-starting-style],
+  .drawer-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .mobile-nav {
+    @apply bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex flex-col border-l shadow-xl outline-none;
+    width: min(100% - 3rem, 18rem);
+    transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .mobile-nav[data-starting-style],
+  .mobile-nav[data-ending-style] {
+    transform: translateX(100%);
+  }
+  .mobile-nav .nav-link {
+    @apply flex min-h-11 items-center text-base;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav {
+      transition: opacity 120ms linear;
+    }
+    .mobile-nav[data-starting-style],
+    .mobile-nav[data-ending-style] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  /* ── Hero ──────────────────────────────────────────────────────────────── */
+  .hero-photo {
+    @apply aspect-[3/4] w-full rounded-xl border object-cover shadow-sm;
+  }
+  .status-dot {
+    @apply bg-success relative inline-flex size-2 rounded-full;
+  }
+
+  /* Floating label on the hero photo (pushed forward in 3D). */
+  .hero-float-tag {
+    @apply bg-card/90 text-card-foreground absolute -bottom-4 -left-4 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium shadow-lg backdrop-blur;
+  }
+
+  /* ── Skills filter ─────────────────────────────────────────────────────── */
+  .filter-bar {
+    @apply bg-muted/60 inline-flex max-w-full flex-wrap gap-1 rounded-xl border p-1;
+  }
+  .filter-btn {
+    @apply text-muted-foreground hover:text-foreground relative isolate inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .filter-btn[aria-pressed='true'] {
+    @apply text-foreground;
+  }
+  .filter-btn > svg {
+    @apply size-4;
+  }
+  .filter-pill {
+    @apply bg-card absolute inset-0 -z-10 rounded-lg border shadow-sm;
+  }
+  .filter-count {
+    @apply text-muted-foreground font-mono text-[0.7rem] tabular-nums;
+  }
+
+  .skill-chip {
+    @apply bg-card text-card-foreground hover:border-brand/50 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium shadow-xs transition-colors;
+  }
+  .skill-chip > svg {
+    @apply text-brand size-4;
+  }
+
+  /* ── Project cards + morphing dialog ───────────────────────────────────── */
+  .project-card {
+    @apply relative isolate w-full cursor-pointer overflow-hidden text-left transition-[border-color,box-shadow] duration-200;
+    @apply hover:border-brand/40 hover:shadow-md;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  /* Cursor spotlight: --x/--y set on pointermove, no React state. */
+  .project-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in oklch, var(--brand) 12%, transparent),
+      transparent 60%
+    );
+  }
+  .project-card:hover::before {
+    @apply opacity-100;
+  }
+  .project-card-hint {
+    @apply text-muted-foreground size-4 shrink-0 opacity-0 transition-opacity;
+  }
+  .project-card:hover .project-card-hint,
+  .project-card:focus-visible .project-card-hint {
+    @apply opacity-100;
+  }
+
+  .project-backdrop {
+    @apply fixed inset-0 z-50 bg-black/50 backdrop-blur-sm;
+  }
+  .project-dialog {
+    @apply bg-card text-card-foreground fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-2rem)] overflow-y-auto border shadow-2xl outline-none;
+    width: min(100% - 2rem, 36rem);
+  }
+
+  /* ── Back to top with scroll-progress ring ─────────────────────────────── */
+  .back-to-top {
+    @apply bg-primary text-primary-foreground fixed right-4 bottom-4 z-40 flex size-12 items-center justify-center rounded-full shadow-lg sm:right-6 sm:bottom-6;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+  .back-to-top-ring {
+    @apply absolute inset-0 size-full -rotate-90;
+  }
+  .back-to-top-track,
+  .back-to-top-progress {
+    fill: none;
+    stroke-width: 3;
+  }
+  .back-to-top-track {
+    stroke: color-mix(in oklch, currentColor 20%, transparent);
+  }
+  .back-to-top-progress {
+    stroke: var(--brand);
+    stroke-linecap: round;
+  }
+
+  /* ── Experience timeline ───────────────────────────────────────────────── */
+  .timeline {
+    @apply relative space-y-8 border-l pl-6;
+  }
+  /* Drawn by scroll progress (scaleY), over the static border-l track. */
+  .timeline-progress {
+    @apply bg-brand absolute top-0 bottom-0 -left-px w-0.5 origin-top;
+  }
+  .timeline-dot {
+    @apply bg-brand absolute top-1.5 -left-[1.86rem] size-3 rounded-full ring-4;
+    --tw-ring-color: var(--section-bg);
+  }
+
+  /* Tech list under a project or job, in the code face. */
+  .stack-list {
+    @apply text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs;
+    font-variant-ligatures: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+ * Motion
+ *
+ * Every effect below is decorative, so the static page is the default and
+ * motion is opted into with prefers-reduced-motion: no-preference. Only
+ * transform/opacity animate (compositor-only, no layout work).
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* "Available" dot: pings three times, then rests - no endless motion. */
+  .status-dot::after {
+    content: '';
+    @apply bg-success absolute inset-0 rounded-full;
+    opacity: 0;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ping 1.4s 1s cubic-bezier(0, 0, 0.2, 1) 3;
+    }
+  }
+
+  /* ── Scroll reveal: fade + rise as an element enters the viewport ──────── */
+  /* Scroll-driven (no JS, runs off the main thread). Browsers without
+     support simply show the content in place - nothing is ever hidden. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: rise-in linear both;
+        /* After the shorthand, which would otherwise reset them. */
+        animation-timeline: view();
+        /* Done once fully on screen - reachable even at the page bottom. */
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}
