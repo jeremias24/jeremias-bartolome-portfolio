@@ -229,7 +229,7 @@ export const experience: Job[] = [
       'Resolved issues and refined systems to meet evolving requirements.',
       'Built applications with CodeIgniter, Laravel, jQuery, JavaScript and SQL, including functions, indexes and stored procedures.',
     ],
-    stack: ['CodeIgniter', 'Laravel', 'jQuery', 'JavaScript', 'SQL'],
+    stack: ['CodeIgniter', 'Laravel', 'jQuery', 'JavaScript', 'SQL', 'T-SQL'],
   },
   {
     role: 'IT Staff',
@@ -240,7 +240,15 @@ export const experience: Job[] = [
       'Led IT systems, MIS and infrastructure setup using Cisco Meraki, Kaspersky and Acronis.',
       'Developed and deployed web and ERP solutions, including SAGE 300, ERIC ERP and custom PHP applications (IDAS, FGWIP) built with CodeIgniter and JavaScript.',
     ],
-    stack: ['CodeIgniter', 'JavaScript', 'SAGE 300', 'ERIC ERP', 'Cisco Meraki'],
+    stack: [
+      'CodeIgniter 3',
+      'JavaScript',
+      'SAGE 300',
+      'ERIC ERP',
+      'Cisco Meraki',
+      'Acronis',
+      'QNAP-NAS',
+    ],
   },
   {
     role: 'MIS Analyst',
@@ -248,7 +256,7 @@ export const experience: Job[] = [
     industry: 'Electronics manufacturer',
     period: '2019',
     points: ['Built a project management system with CodeIgniter (PHP).'],
-    stack: ['CodeIgniter', 'PHP', 'MySQL'],
+    stack: ['CodeIgniter', 'PHP', 'MySQL', 'cPanel'],
   },
   {
     role: 'Technical Support',
@@ -259,7 +267,12 @@ export const experience: Job[] = [
       'Provided technical support and graphic design.',
       'Encoded, analyzed and cleansed ERP data.',
     ],
-    stack: ['ERP data', 'Technical support'],
+    stack: [
+      'ERP data',
+      'Technical support',
+      'Microsoft Active Directory',
+      'Microsoft Server 2007',
+    ],
   },
 ]
 
@@ -283,6 +296,46 @@ export const education: Education[] = [
     school: 'Laguna College of Business and Arts',
     period: '2012 – 2017',
     thesis: 'Hardwood Species Growth and Development Simulation',
+  },
+]
+
+export interface Certification {
+  name: string
+  /** Who issued or assessed it (e.g. TESDA). */
+  issuer: string
+  /** Where it was taken - training center or employer. Shown when set. */
+  via?: string
+  /** Shown when set. */
+  year?: string
+}
+
+/**
+ * Vocational training and TESDA certificates, newest first. Shown under
+ * Education. The Calamba center was renamed between 2007 and 2017, so each
+ * entry keeps the name it had at the time.
+ */
+export const certifications: Certification[] = [
+  {
+    name: 'Computer Programming NC IV',
+    issuer: 'TESDA',
+    via: 'Amkor Technology Philippines',
+    year: '2022',
+  },
+  {
+    name: 'Technical Drafting NC II',
+    issuer: 'TESDA',
+    via: 'Calamba Manpower and Youth Center',
+    year: '2017',
+  },
+  {
+    name: 'Advanced Electronics',
+    issuer: 'Calamba Manpower and Development Center',
+    year: '2007',
+  },
+  {
+    name: 'Basic Electronics',
+    issuer: 'Calamba Manpower and Development Center',
+    year: '2007',
   },
 ]
 
@@ -355,7 +408,7 @@ export const projects: Project[] = [
     category: 'Business systems',
     description:
       'An online store and inventory system for a computer parts retailer, with a PC builder that suggests a complete desktop set as the customer picks parts.',
-    stack: ['E-commerce', 'Inventory management'],
+    stack: ['E-commerce', 'Inventory management', 'Laravel 10', 'Vue 3'],
     highlights: [
       'Online catalog and ordering for computers and parts',
       'Inventory management for stock in and stock out',
@@ -407,7 +460,7 @@ export const projects: Project[] = [
     title: 'Municipal Conversational Assistant',
     category: 'AI',
     description: 'A conversational AI assistant built for a municipal government.',
-    stack: ['Conversational AI'],
+    stack: ['Conversational AI', 'Laravel 10', 'Vue 3'],
     highlights: [
       'Built for a local government unit',
       'Chat-based conversational interface',
@@ -419,7 +472,15 @@ export const projects: Project[] = [
     category: 'IoT',
     description:
       'Room monitoring for a resort: door and human-presence sensors in each room update a live dashboard and log housekeeping time for cleaners automatically.',
-    stack: ['IoT', 'Door sensors', 'Presence sensors', 'Live dashboard'],
+    stack: [
+      'IoT',
+      'Door sensors',
+      'Presence sensors',
+      'Live dashboard',
+      'MQQT',
+      'FastAPI',
+      'C++',
+    ],
     highlights: [
       'Door sensor on each room reports when it opens and closes',
       'Human-presence sensor detects whether someone is in the room',
@@ -458,7 +519,13 @@ export const projects: Project[] = [
     thesis: true,
     description:
       'My Master’s thesis: a data-driven quality assurance system that uses machine learning and optical microscopy to identify automotive paint layers and classify their materials, to help car buyers.',
-    stack: ['Machine Learning', 'Computer Vision', 'Optical Microscopy', 'Python'],
+    stack: [
+      'Machine Learning',
+      'Computer Vision',
+      'Optical Microscopy',
+      'Python',
+      'Flask',
+    ],
     highlights: [
       'Paint layer identification from optical microscope images',
       'Material classification with machine learning',

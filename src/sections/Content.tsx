@@ -12,12 +12,14 @@ import {
   ArrowSquareOut,
   BookOpenText,
   Buildings,
+  Certificate,
   EnvelopeSimple,
   GraduationCap,
   MapPin,
 } from '@phosphor-icons/react'
 import {
   about,
+  certifications,
   education,
   experience,
   languages,
@@ -167,6 +169,29 @@ export function Education() {
           </m.div>
         ))}
       </m.div>
+
+      {certifications.length > 0 && (
+        <div className="reveal mt-10">
+          <h3 className="flex items-center gap-2 font-semibold">
+            <Certificate aria-hidden weight="duotone" className="text-brand size-5" />
+            Vocational Training & Certifications
+          </h3>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {certifications.map((cert) => (
+              <li key={cert.name} className="card gap-1 px-5">
+                <p className="font-medium">{cert.name}</p>
+                <p className="text-muted-foreground text-sm">
+                  {cert.issuer}
+                  {cert.via && <> · {cert.via}</>}
+                </p>
+                {cert.year && (
+                  <p className="text-muted-foreground font-mono text-xs">{cert.year}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {publications.length > 0 && (
         <div className="reveal mt-10">
