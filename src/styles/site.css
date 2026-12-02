@@ -155,7 +155,7 @@
     @apply text-muted-foreground font-mono text-[0.7rem] tabular-nums;
   }
 
-  /* Logo-only skill tile; the product name is in a tooltip. */
+  /* Logo-only skill tile (grid view); the product name is in a tooltip. */
   .skill-tile {
     @apply bg-card hover:border-brand/50 focus-visible:ring-ring grid size-14 place-items-center rounded-xl border shadow-xs transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none;
   }
@@ -168,9 +168,35 @@
   .dark .skill-tile > svg {
     color: oklch(from var(--logo, currentColor) max(l, 0.72) c h);
   }
+  .dark .skill-tile > svg.text-brand {
+    color: var(--brand);
+  }
+
+  /* Cloud / Grid switch: same sliding pill as the filter bar. */
+  .view-switch {
+    @apply bg-muted/60 inline-flex rounded-lg border p-1;
+  }
+  .view-switch-btn {
+    @apply text-muted-foreground hover:text-foreground aria-pressed:text-foreground focus-visible:ring-ring relative isolate inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .view-switch-btn > svg {
+    @apply size-4;
+  }
+
+  /* 3D logo cloud (components/IconCloud). */
+  .icon-cloud {
+    @apply mt-2 flex w-full justify-center;
+  }
+  .icon-cloud-canvas {
+    @apply focus-visible:ring-ring block rounded-full focus-visible:ring-2 focus-visible:outline-none;
+    touch-action: pan-y; /* sideways swipes spin, vertical ones still scroll */
+  }
+  .icon-cloud-tip {
+    @apply pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap;
+    margin-top: -6px;
+  }
   .skill-tip {
     @apply bg-foreground text-background rounded-md px-2.5 py-1 text-xs font-medium shadow-md transition-[opacity,transform] duration-150;
-    @apply data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0;
   }
 
   /* ── Project cards + morphing dialog ───────────────────────────────────── */

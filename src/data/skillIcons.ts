@@ -2,8 +2,8 @@
  * Product logos for the Skills section, keyed by the skill names in
  * profile.ts (which stay the resume's wording, for ATS). Logos come from
  * Simple Icons; a skill with no entry falls back to its group's icon - used
- * for concepts (Machine Learning) and brands Simple Icons doesn't carry
- * (Oracle, Microsoft SQL Server, Acronis, ERIC ERP, Orange Pi, Tortoise ORM).
+ * for concepts (Machine Learning) and brands no icon set carries (Acronis,
+ * ERIC ERP, Orange Pi, Tortoise ORM).
  */
 import {
   siArduino,
@@ -52,6 +52,7 @@ import {
   siXyflow,
   type SimpleIcon,
 } from 'simple-icons'
+import { siMicrosoftsqlserver, siOracle } from '@/data/legacyLogos'
 
 export const skillIcons: Record<string, SimpleIcon> = {
   'React.js': siReact,
@@ -73,6 +74,10 @@ export const skillIcons: Record<string, SimpleIcon> = {
   CodeIgniter: siCodeigniter,
   'Node.js': siNodedotjs,
   'REST API design': siOpenapiinitiative,
+  'Oracle SQL': siOracle,
+  'Oracle PL/SQL': siOracle,
+  'Oracle APEX': siOracle,
+  'Microsoft SQL Server (MSSQL)': siMicrosoftsqlserver,
   MySQL: siMysql,
   MariaDB: siMariadb,
   PostgreSQL: siPostgresql,
