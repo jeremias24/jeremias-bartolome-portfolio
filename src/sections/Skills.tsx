@@ -9,9 +9,11 @@
  *   once, so the survivors move in the same frame instead of waiting.
  * - LayoutGroup scopes the layoutIds to this section.
  */
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { Tooltip } from '@base-ui/react/tooltip'
 import { AnimatePresence, LayoutGroup, m } from 'motion/react'
 import { earlierSkills, otherSkills, skillGroups } from '@/data/profile'
+import { brandColor, skillIcons } from '@/data/skillIcons'
 import { springUi } from '@/motion/presets'
 import { Section } from '@/sections/Section'
 
@@ -84,24 +86,58 @@ export function Skills() {
           </AnimatePresence>
         </div>
 
-        <m.ul layout className="mt-4 flex flex-wrap gap-2">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map(({ skill, group }) => (
-              <m.li
-                key={`${group.title}:${skill}`}
-                layout
-                className="skill-chip"
-                initial={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }}
-                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-              >
-                <group.icon aria-hidden weight="duotone" />
-                {skill}
-              </m.li>
-            ))}
-          </AnimatePresence>
-        </m.ul>
+        {/* One provider: after the first tooltip opens, moving along the
+            row shows the next name at once instead of waiting again. */}
+        <Tooltip.Provider delay={150} closeDelay={0}>
+          <m.ul layout className="mt-4 flex flex-wrap gap-2.5">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visible.map(({ skill, group }) => {
+                const logo = skillIcons[skill]
+                return (
+                  <m.li
+                    key={`${group.title}:${skill}`}
+                    layout
+                    initial={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }}
+                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  >
+                    <Tooltip.Root>
+                      {/* A button so keyboard users get the name on focus;
+                          the aria-label keeps it readable without the tip. */}
+                      <Tooltip.Trigger
+                        aria-label={skill}
+                        className="skill-tile"
+                        style={
+                          logo && brandColor(logo)
+                            ? ({ '--logo': brandColor(logo) } as CSSProperties)
+                            : undefined
+                        }
+                      >
+                        {logo ? (
+                          <svg viewBox="0 0 24 24" aria-hidden fill="currentColor">
+                            <path d={logo.path} />
+                          </svg>
+                        ) : (
+                          <group.icon
+                            aria-hidden
+                            weight="duotone"
+                            className="text-brand"
+                          />
+                        )}
+                      </Tooltip.Trigger>
+                      <Tooltip.Portal>
+                        <Tooltip.Positioner sideOffset={8}>
+                          <Tooltip.Popup className="skill-tip">{skill}</Tooltip.Popup>
+                        </Tooltip.Positioner>
+                      </Tooltip.Portal>
+                    </Tooltip.Root>
+                  </m.li>
+                )
+              })}
+            </AnimatePresence>
+          </m.ul>
+        </Tooltip.Provider>
       </LayoutGroup>
 
       {/* Secondary skills: real experience, but not the current focus - so

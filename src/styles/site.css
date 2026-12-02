@@ -155,11 +155,22 @@
     @apply text-muted-foreground font-mono text-[0.7rem] tabular-nums;
   }
 
-  .skill-chip {
-    @apply bg-card text-card-foreground hover:border-brand/50 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium shadow-xs transition-colors;
+  /* Logo-only skill tile; the product name is in a tooltip. */
+  .skill-tile {
+    @apply bg-card hover:border-brand/50 focus-visible:ring-ring grid size-14 place-items-center rounded-xl border shadow-xs transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none;
   }
-  .skill-chip > svg {
-    @apply text-brand size-4;
+  .skill-tile > svg {
+    @apply size-7;
+    color: var(--logo, currentColor);
+  }
+  /* Dark theme: lift dark brand colours (Podman, Kaspersky...) to a readable
+     lightness, keeping their hue. */
+  .dark .skill-tile > svg {
+    color: oklch(from var(--logo, currentColor) max(l, 0.72) c h);
+  }
+  .skill-tip {
+    @apply bg-foreground text-background rounded-md px-2.5 py-1 text-xs font-medium shadow-md transition-[opacity,transform] duration-150;
+    @apply data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0;
   }
 
   /* ── Project cards + morphing dialog ───────────────────────────────────── */
