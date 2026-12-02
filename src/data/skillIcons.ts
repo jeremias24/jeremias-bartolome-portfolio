@@ -8,6 +8,7 @@
 import {
   siArduino,
   siBaseui,
+  siCaddy,
   siCisco,
   siClaude,
   siCodeigniter,
@@ -98,6 +99,7 @@ export const skillIcons: Record<string, SimpleIcon> = {
   'Kubernetes (k3s)': siKubernetes,
   Nginx: siNginx,
   Traefik: siTraefikproxy,
+  Caddy: siCaddy,
   Linux: siLinux,
   ESP32: siEspressif,
   Arduino: siArduino,

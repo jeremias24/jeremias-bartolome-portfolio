@@ -139,6 +139,7 @@ export const skillGroups: SkillGroup[] = [
       'Kubernetes (k3s)',
       'Nginx',
       'Traefik',
+      'Caddy',
       'Linux',
     ],
   },
