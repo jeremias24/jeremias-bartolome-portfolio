@@ -140,6 +140,7 @@ export const skillGroups: SkillGroup[] = [
       'Nginx',
       'Traefik',
       'Caddy',
+      'VPS hosting',
       'Linux',
     ],
   },
